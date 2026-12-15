@@ -1,84 +1,524 @@
+
 <!DOCTYPE html>
-<html lang="eng">
-  <head>
-    <meta charsets="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"
-    <title>Test Song</title>
-    <style>
-      ody {
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
-            color: #222;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 90vh;
-            margin: 0;
-            padding: 20px;
-        }
+<html lang="en">
 
-        .player {
-            background: white;
-            padding: 35px;
-            border-radius: 18px;
-            text-align: center;
-            max-width: 400px;
-            width: 100%;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        }
+<head>
 
-        audio {
-            width: 100%;
-            margin: 20px 0;
-        }
+<meta charset="UTF-8">
 
-        a {
-            color: #555;
-        }
-    </style>
-  </head>
-  <body>
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <div class="player">
+<meta name="theme-color" content="#090909">
 
-        <h1>Afterthought</h1>
-  
-        <p>A song worth listening to.</p>
-    
-        <audio id="song" controls autoplay preload="auto">
-            <source src="Afterthought.mp3" type="audio/mpeg">
-            Your browser does not support audio playback.
-        </audio>
-  
-        <p id="status">
-            Trying to start playback...
-        </p>
-  
-        <p>
-            <a href="song.mp3" download>
-                Download song for offline listening
-            </a>
-        </p>
+<title>Digital Love | Music Collection</title>
 
+<style>
+
+/* =========================
+   COLOR PALETTE
+========================= */
+
+:root {
+    --black: #090909;
+    --silver: #c8c9cc;
+    --white: #ffffff;
+
+    --chrome: linear-gradient(
+        135deg,
+        #ffffff,
+        #aeb0b5,
+        #f8f8f8,
+        #85878d,
+        #e8e8e8
+    );
+}
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding:
+        calc(25px + env(safe-area-inset-top))
+        17px
+        calc(30px + env(safe-area-inset-bottom));
+
+    background: var(--black);
+
+    color: var(--white);
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    overflow-x: hidden;
+}
+
+/* =========================
+   BACKGROUND GIF
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+}
+
+.background img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    filter: grayscale(70%) brightness(0.38);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background: rgba(0,0,0,0.35);
+}
+
+/* =========================
+   PAGE CONTAINER
+========================= */
+
+.container {
+    width: 100%;
+    max-width: 480px;
+
+    margin: 0 auto;
+
+    position: relative;
+}
+
+/* =========================
+   STICKERS
+========================= */
+
+.sticker {
+    position: absolute;
+
+    padding: 7px 11px;
+
+    background: var(--chrome);
+
+    color: #111;
+
+    border: 1px solid white;
+
+    font-family: "Courier New", monospace;
+
+    font-weight: bold;
+    font-size: 10px;
+
+    box-shadow: 3px 4px 0 rgba(0,0,0,0.5);
+}
+
+.sticker-one {
+    top: -13px;
+    right: 10px;
+
+    transform: rotate(8deg);
+}
+
+.sticker-two {
+    top: 175px;
+    left: -5px;
+
+    transform: rotate(-9deg);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    text-align: center;
+
+    padding: 35px 10px 28px;
+}
+
+.logo {
+    font-family: "Courier New", monospace;
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    color: var(--silver);
+}
+
+h1 {
+    font-size: clamp(32px, 9vw, 43px);
+
+    letter-spacing: -2px;
+
+    margin: 15px 0 8px;
+
+    text-shadow: 0 2px 12px rgba(255,255,255,0.25);
+}
+
+.subtitle {
+    font-family: "Courier New", monospace;
+
+    color: #bcbcc2;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+}
+
+.divider {
+    margin: 18px auto;
+
+    width: 80%;
+
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        white,
+        transparent
+    );
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    color: #dedee0;
+
+    margin: 22px 0;
+}
+
+/* =========================
+   FRIEND CARDS
+========================= */
+
+.friends {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.friend-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 13px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(100,100,105,0.35),
+        rgba(15,15,17,0.90)
+    );
+
+    border: 1px solid rgba(255,255,255,0.45);
+
+    border-radius: 10px;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.25),
+        0 5px 15px rgba(0,0,0,0.35);
+
+    text-decoration: none;
+
+    color: white;
+
+    transition: transform 0.2s, background 0.2s;
+}
+
+.friend-card:active {
+    transform: scale(0.97);
+}
+
+/* FRIEND IMAGE */
+
+.friend-image {
+    width: 76px;
+    height: 76px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    border: 2px solid #c8c9cc;
+
+    border-radius: 5px;
+}
+
+/* FRIEND INFORMATION */
+
+.friend-info {
+    flex: 1;
+
+    text-align: left;
+}
+
+.friend-name {
+    font-size: 17px;
+
+    font-weight: bold;
+
+    margin-bottom: 7px;
+}
+
+.friend-description {
+    font-family: "Courier New", monospace;
+
+    color: #bcbcc2;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+}
+
+.arrow {
+    font-size: 22px;
+
+    color: #d5d5d8;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    text-align: center;
+
+    margin-top: 40px;
+
+    color: #aaaab0;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    line-height: 2;
+}
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width: 350px) {
+
+    body {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .friend-image {
+        width: 65px;
+        height: 65px;
+    }
+
+    .friend-name {
+        font-size: 15px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .background {
+        display: none;
+    }
+
+    .friend-card {
+        transition: none;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background" aria-hidden="true">
+    <img src="background.gif" alt="">
+</div>
+
+<div class="overlay" aria-hidden="true"></div>
+
+
+<main class="container">
+
+    <!-- DECORATIVE STICKERS -->
+
+    <div class="sticker sticker-one">
+        ★ INTERNET ANGEL
     </div>
 
-    <script>
-        const player = document.getElementById("song");
-        const status = document.getElementById("status");
-  
-        // Attempt to autoplay when the page opens.
-        player.play()
-            .then(() => {
-                status.textContent = "Now playing.";
-            })
-            .catch(() => {
-                status.textContent =
-                    "Press Play above to listen.";
-            });
-  
-        player.addEventListener("play", () => {
-            status.textContent = "Now playing.";
-        });
-    </script>
+    <div class="sticker sticker-two">
+        MY MUSIC BOX ♡
+    </div>
 
-  </body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo">
+            ✧ WELCOME TO MY LITTLE WORLD ✧
+        </div>
+
+        <h1>DIGITAL LOVE</h1>
+
+        <div class="subtitle">
+            A COLLECTION OF SONGS<br>
+            MADE WITH LOVE ♡
+        </div>
+
+        <div class="divider"></div>
+
+    </header>
+
+
+    <!-- INTRO -->
+
+    <div class="intro">
+        ✦ SELECT YOUR SONG BELOW ✦
+    </div>
+
+
+    <!-- FRIEND LIST -->
+
+    <section class="friends">
+
+        <!-- ALEX -->
+
+        <a class="friend-card" href="friends/alex/">
+
+            <img
+                class="friend-image"
+                src="friends/alex/cover.jpg"
+                alt="Alex's artwork"
+            >
+
+            <div class="friend-info">
+
+                <div class="friend-name">
+                    Alex ♡
+                </div>
+
+                <div class="friend-description">
+                    A LITTLE SONG JUST FOR YOU
+                </div>
+
+            </div>
+
+            <div class="arrow">↗</div>
+
+        </a>
+
+
+        <!-- JORDAN -->
+
+        <a class="friend-card" href="friends/jordan/">
+
+            <img
+                class="friend-image"
+                src="friends/jordan/cover.jpg"
+                alt="Jordan's artwork"
+            >
+
+            <div class="friend-info">
+
+                <div class="friend-name">
+                    Jordan ♡
+                </div>
+
+                <div class="friend-description">
+                    SOMETHING TO LISTEN TO
+                </div>
+
+            </div>
+
+            <div class="arrow">↗</div>
+
+        </a>
+
+
+        <!-- MAYA -->
+
+        <a class="friend-card" href="friends/maya/">
+
+            <img
+                class="friend-image"
+                src="friends/maya/cover.jpg"
+                alt="Maya's artwork"
+            >
+
+            <div class="friend-info">
+
+                <div class="friend-name">
+                    Maya ♡
+                </div>
+
+                <div class="friend-description">
+                    YOUR VERY OWN SOUNDTRACK
+                </div>
+
+            </div>
+
+            <div class="arrow">↗</div>
+
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        ★ THANK YOU FOR VISITING ★
+
+        <br>
+
+        MADE WITH LOVE ♡
+
+        <br>
+
+        ✧ ✦ ✧
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>
