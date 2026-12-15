@@ -3,40 +3,22 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-<meta name="theme-color" content="#090909">
-
-<title>Digital Love | Music Collection</title>
+<title>A Song For You</title>
 
 <style>
 
-/* =========================
-   COLOR PALETTE
-========================= */
+/* CUSTOMIZE YOUR COLORS HERE */
 
 :root {
-    --black: #090909;
-    --silver: #c8c9cc;
-    --white: #ffffff;
-
-    --chrome: linear-gradient(
-        135deg,
-        #ffffff,
-        #aeb0b5,
-        #f8f8f8,
-        #85878d,
-        #e8e8e8
-    );
+    --accent: #f3b9d2;
+    --text: #ffffff;
+    --card: rgba(30, 20, 45, 0.78);
 }
 
-/* =========================
-   RESET
-========================= */
+/* GENERAL PAGE DESIGN */
 
 * {
     box-sizing: border-box;
@@ -44,481 +26,468 @@
 
 body {
     margin: 0;
-
     min-height: 100vh;
-    min-height: 100svh;
+    font-family: Georgia, serif;
+    color: var(--text);
 
-    padding:
-        calc(25px + env(safe-area-inset-top))
-        17px
-        calc(30px + env(safe-area-inset-bottom));
+    background:
+        linear-gradient(
+            rgba(15, 10, 30, 0.35),
+            rgba(15, 10, 30, 0.65)
+        ),
+        url("background.gif");
 
-    background: var(--black);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 
-    color: var(--white);
-
-    font-family: Arial, Helvetica, sans-serif;
-
-    overflow-x: hidden;
-}
-
-/* =========================
-   BACKGROUND GIF
-========================= */
-
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-}
-
-.background img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-    filter: grayscale(70%) brightness(0.38);
-}
-
-.overlay {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-
-    background: rgba(0,0,0,0.35);
-}
-
-/* =========================
-   PAGE CONTAINER
-========================= */
-
-.container {
-    width: 100%;
-    max-width: 480px;
-
-    margin: 0 auto;
-
-    position: relative;
-}
-
-/* =========================
-   STICKERS
-========================= */
-
-.sticker {
-    position: absolute;
-
-    padding: 7px 11px;
-
-    background: var(--chrome);
-
-    color: #111;
-
-    border: 1px solid white;
-
-    font-family: "Courier New", monospace;
-
-    font-weight: bold;
-    font-size: 10px;
-
-    box-shadow: 3px 4px 0 rgba(0,0,0,0.5);
-}
-
-.sticker-one {
-    top: -13px;
-    right: 10px;
-
-    transform: rotate(8deg);
-}
-
-.sticker-two {
-    top: 175px;
-    left: -5px;
-
-    transform: rotate(-9deg);
-}
-
-/* =========================
-   HEADER
-========================= */
-
-.header {
-    text-align: center;
-
-    padding: 35px 10px 28px;
-}
-
-.logo {
-    font-family: "Courier New", monospace;
-
-    font-size: 12px;
-
-    letter-spacing: 4px;
-
-    color: var(--silver);
-}
-
-h1 {
-    font-size: clamp(32px, 9vw, 43px);
-
-    letter-spacing: -2px;
-
-    margin: 15px 0 8px;
-
-    text-shadow: 0 2px 12px rgba(255,255,255,0.25);
-}
-
-.subtitle {
-    font-family: "Courier New", monospace;
-
-    color: #bcbcc2;
-
-    font-size: 11px;
-
-    line-height: 1.7;
-}
-
-.divider {
-    margin: 18px auto;
-
-    width: 80%;
-
-    height: 1px;
-
-    background: linear-gradient(
-        to right,
-        transparent,
-        white,
-        transparent
-    );
-}
-
-/* =========================
-   INTRO
-========================= */
-
-.intro {
-    text-align: center;
-
-    font-family: "Courier New", monospace;
-
-    font-size: 11px;
-
-    letter-spacing: 1px;
-
-    color: #dedee0;
-
-    margin: 22px 0;
-}
-
-/* =========================
-   FRIEND CARDS
-========================= */
-
-.friends {
     display: flex;
-
-    flex-direction: column;
-
-    gap: 14px;
-}
-
-.friend-card {
-    display: flex;
-
+    justify-content: center;
     align-items: center;
 
-    gap: 15px;
-
-    padding: 13px;
-
-    background: linear-gradient(
-        145deg,
-        rgba(100,100,105,0.35),
-        rgba(15,15,17,0.90)
-    );
-
-    border: 1px solid rgba(255,255,255,0.45);
-
-    border-radius: 10px;
-
-    box-shadow:
-        inset 0 1px 1px rgba(255,255,255,0.25),
-        0 5px 15px rgba(0,0,0,0.35);
-
-    text-decoration: none;
-
-    color: white;
-
-    transition: transform 0.2s, background 0.2s;
+    padding: 25px;
 }
 
-.friend-card:active {
-    transform: scale(0.97);
-}
+/* MAIN MUSIC PLAYER */
 
-/* FRIEND IMAGE */
+.player-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 28px;
 
-.friend-image {
-    width: 76px;
-    height: 76px;
+    background: var(--card);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
 
-    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 25px;
 
-    object-fit: cover;
-
-    border: 2px solid #c8c9cc;
-
-    border-radius: 5px;
-}
-
-/* FRIEND INFORMATION */
-
-.friend-info {
-    flex: 1;
-
-    text-align: left;
-}
-
-.friend-name {
-    font-size: 17px;
-
-    font-weight: bold;
-
-    margin-bottom: 7px;
-}
-
-.friend-description {
-    font-family: "Courier New", monospace;
-
-    color: #bcbcc2;
-
-    font-size: 10px;
-
-    line-height: 1.5;
-}
-
-.arrow {
-    font-size: 22px;
-
-    color: #d5d5d8;
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-.footer {
     text-align: center;
 
-    margin-top: 40px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
 
-    color: #aaaab0;
+/* HEADER */
 
-    font-family: "Courier New", monospace;
+.small-title {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
 
-    font-size: 10px;
+/* ALBUM ART */
 
+.album-art {
+    width: 220px;
+    height: 220px;
+    max-width: 100%;
+
+    margin: 0 auto 22px;
+
+    background: url("cover.jpg") center/cover;
+
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* SONG INFORMATION */
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.artist {
+    color: #e2cbd9;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+/* NATIVE AUDIO PLAYER */
+
+audio {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+/* CUSTOM BUTTONS */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 15px 0 22px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    color: white;
+    background: rgba(255,255,255,0.13);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 19px;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.12);
+    background: rgba(255,255,255,0.3);
+}
+
+.play-button {
+    background: var(--accent);
+    color: #42283a;
+    width: 65px;
+    height: 65px;
+    font-size: 25px;
+}
+
+.secondary-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.secondary-controls button {
+    width: auto;
+    height: auto;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 13px;
+}
+
+/* FAVORITE BUTTON */
+
+#heartButton {
+    margin-top: 5px;
+}
+
+#heartButton.active {
+    color: #ff8bb8;
+}
+
+/* EXTERNAL WEBSITE */
+
+.external-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 22px;
+
+    background: var(--accent);
+    color: #42283a;
+
+    text-decoration: none;
+    border-radius: 25px;
+
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.external-link:hover {
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #e2cbd9;
     letter-spacing: 2px;
-
-    line-height: 2;
 }
 
-/* =========================
-   SMALL PHONES
-========================= */
-
-@media (max-width: 350px) {
-
-    body {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    .friend-image {
-        width: 65px;
-        height: 65px;
-    }
-
-    .friend-name {
-        font-size: 15px;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .background {
-        display: none;
-    }
-
-    .friend-card {
-        transition: none;
-    }
-
+#status {
+    font-size: 12px;
+    color: #e2cbd9;
+    min-height: 16px;
 }
 
 </style>
-
 </head>
 
 <body>
 
-<!-- BACKGROUND -->
+<main class="player-card">
 
-<div class="background" aria-hidden="true">
-    <img src="background.gif" alt="">
-</div>
-
-<div class="overlay" aria-hidden="true"></div>
-
-
-<main class="container">
-
-    <!-- DECORATIVE STICKERS -->
-
-    <div class="sticker sticker-one">
-        ★ INTERNET ANGEL
+    <div class="small-title">
+        ✦ A LITTLE SOMETHING FOR YOU ✦
     </div>
 
-    <div class="sticker sticker-two">
-        MY MUSIC BOX ♡
+    <div class="album-art"></div>
+
+    <h1>Song Title</h1>
+
+    <div class="artist">
+        Artist Name
     </div>
 
+    <!-- YOUR SONG -->
 
-    <!-- HEADER -->
+    <audio id="song" controls preload="metadata">
+        <source src="song.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
 
-    <header class="header">
+    <!-- MAIN CONTROLS -->
 
-        <div class="logo">
-            ✧ WELCOME TO MY LITTLE WORLD ✧
-        </div>
+    <div class="controls">
 
-        <h1>DIGITAL LOVE</h1>
+        <button id="backButton"
+                aria-label="Rewind 10 seconds">
+            ↶
+        </button>
 
-        <div class="subtitle">
-            A COLLECTION OF SONGS<br>
-            MADE WITH LOVE ♡
-        </div>
+        <button id="playButton"
+                class="play-button"
+                aria-label="Play song">
+            ▶
+        </button>
 
-        <div class="divider"></div>
+        <button id="forwardButton"
+                aria-label="Forward 10 seconds">
+            ↷
+        </button>
 
-    </header>
-
-
-    <!-- INTRO -->
-
-    <div class="intro">
-        ✦ SELECT YOUR SONG BELOW ✦
     </div>
 
+    <!-- EXTRA INTERACTIVE BUTTONS -->
 
-    <!-- FRIEND LIST -->
+    <div class="secondary-controls">
 
-    <section class="friends">
+        <button id="repeatButton"
+                aria-pressed="false">
+            ↻ Repeat
+        </button>
 
-        <!-- ALEX -->
+        <button id="heartButton"
+                aria-pressed="false">
+            ♡
+        </button>
 
-        <a class="friend-card" href="friends/alex/">
+    </div>
 
-            <img
-                class="friend-image"
-                src="friends/alex/cover.jpg"
-                alt="Alex's artwork"
-            >
+    <p id="status" role="status">
+        Press play to listen ♡
+    </p>
 
-            <div class="friend-info">
+    <!-- LINK TO ANOTHER WEBSITE -->
 
-                <div class="friend-name">
-                    Alex ♡
-                </div>
+    <a class="external-link"
+       href="https://example.com"
+       target="_blank"
+       rel="noopener noreferrer">
 
-                <div class="friend-description">
-                    A LITTLE SONG JUST FOR YOU
-                </div>
+       Visit Somewhere Else ↗
 
-            </div>
+    </a>
 
-            <div class="arrow">↗</div>
-
-        </a>
-
-
-        <!-- JORDAN -->
-
-        <a class="friend-card" href="friends/jordan/">
-
-            <img
-                class="friend-image"
-                src="friends/jordan/cover.jpg"
-                alt="Jordan's artwork"
-            >
-
-            <div class="friend-info">
-
-                <div class="friend-name">
-                    Jordan ♡
-                </div>
-
-                <div class="friend-description">
-                    SOMETHING TO LISTEN TO
-                </div>
-
-            </div>
-
-            <div class="arrow">↗</div>
-
-        </a>
-
-
-        <!-- MAYA -->
-
-        <a class="friend-card" href="friends/maya/">
-
-            <img
-                class="friend-image"
-                src="friends/maya/cover.jpg"
-                alt="Maya's artwork"
-            >
-
-            <div class="friend-info">
-
-                <div class="friend-name">
-                    Maya ♡
-                </div>
-
-                <div class="friend-description">
-                    YOUR VERY OWN SOUNDTRACK
-                </div>
-
-            </div>
-
-            <div class="arrow">↗</div>
-
-        </a>
-
-    </section>
-
-
-    <!-- FOOTER -->
-
-    <footer class="footer">
-
-        ★ THANK YOU FOR VISITING ★
-
-        <br>
-
-        MADE WITH LOVE ♡
-
-        <br>
-
-        ✧ ✦ ✧
-
-    </footer>
+    <div class="footer">
+        MADE WITH LOVE ✦
+    </div>
 
 </main>
 
-</body>
+<script>
 
+const audio = document.getElementById("song");
+
+const playButton =
+    document.getElementById("playButton");
+
+const statusText =
+    document.getElementById("status");
+
+const heartButton =
+    document.getElementById("heartButton");
+
+const repeatButton =
+    document.getElementById("repeatButton");
+
+// PLAY / PAUSE
+
+playButton.addEventListener("click", async () => {
+
+    if (audio.paused) {
+
+        try {
+            await audio.play();
+        } catch (error) {
+            statusText.textContent =
+                "Please use the audio player to start.";
+        }
+
+    } else {
+
+        audio.pause();
+
+    }
+
+});
+
+// UPDATE PLAY BUTTON
+
+function updatePlayback() {
+
+    playButton.textContent =
+        audio.paused ? "▶" : "Ⅱ";
+
+    playButton.setAttribute(
+        "aria-label",
+        audio.paused ? "Play song" : "Pause song"
+    );
+
+    if ("mediaSession" in navigator) {
+        navigator.mediaSession.playbackState =
+            audio.paused ? "paused" : "playing";
+    }
+
+}
+
+audio.addEventListener("play", () => {
+    updatePlayback();
+    statusText.textContent = "Now playing ♡";
+});
+
+audio.addEventListener("pause", updatePlayback);
+
+audio.addEventListener("ended", updatePlayback);
+
+// REWIND 10 SECONDS
+
+document.getElementById("backButton")
+    .addEventListener("click", () => {
+
+        audio.currentTime = Math.max(
+            0,
+            audio.currentTime - 10
+        );
+
+    });
+
+// FORWARD 10 SECONDS
+
+document.getElementById("forwardButton")
+    .addEventListener("click", () => {
+
+        if (Number.isFinite(audio.duration)) {
+            audio.currentTime = Math.min(
+                audio.duration,
+                audio.currentTime + 10
+            );
+        }
+
+    });
+
+// REPEAT SONG
+
+repeatButton.addEventListener("click", () => {
+
+    audio.loop = !audio.loop;
+
+    repeatButton.textContent =
+        audio.loop ? "↻ Repeat ON" : "↻ Repeat";
+
+    repeatButton.setAttribute(
+        "aria-pressed",
+        String(audio.loop)
+    );
+
+});
+
+// FAVORITE BUTTON
+
+heartButton.addEventListener("click", () => {
+
+    const active =
+        heartButton.classList.toggle("active");
+
+    heartButton.textContent =
+        active ? "♥" : "♡";
+
+    heartButton.setAttribute(
+        "aria-pressed",
+        String(active)
+    );
+
+});
+
+// LOCK SCREEN / MEDIA SESSION SUPPORT
+
+if (
+    "mediaSession" in navigator &&
+    "MediaMetadata" in window
+) {
+
+    navigator.mediaSession.metadata =
+        new MediaMetadata({
+
+            title: "Song Title",
+
+            artist: "Artist Name",
+
+            album: "A Little Something For You",
+
+            artwork: [
+                {
+                    src: "https://YOURUSERNAME.github.io/song-nfc/cover.jpg",
+                    sizes: "512x512",
+                    type: "image/jpeg"
+                }
+            ]
+
+        });
+
+    // Lock screen play and pause
+
+    try {
+
+        navigator.mediaSession.setActionHandler(
+            "play",
+            () => audio.play().catch(() => {})
+        );
+
+        navigator.mediaSession.setActionHandler(
+            "pause",
+            () => audio.pause()
+        );
+
+        navigator.mediaSession.setActionHandler(
+            "seekbackward",
+            () => {
+                audio.currentTime = Math.max(
+                    0,
+                    audio.currentTime - 10
+                );
+            }
+        );
+
+        navigator.mediaSession.setActionHandler(
+            "seekforward",
+            () => {
+                if (Number.isFinite(audio.duration)) {
+                    audio.currentTime = Math.min(
+                        audio.duration,
+                        audio.currentTime + 10
+                    );
+                }
+            }
+        );
+
+    } catch (error) {
+        console.log("Some media controls are unavailable.");
+    }
+
+}
+
+</script>
+
+</body>
 </html>
