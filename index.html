@@ -4,21 +4,29 @@
 
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
 
 <title>A Song For You</title>
 
 <style>
 
-/* CUSTOMIZE YOUR COLORS HERE */
+/* COLORS */
 
 :root {
-    --accent: #f3b9d2;
-    --text: #ffffff;
-    --card: rgba(30, 20, 45, 0.78);
-}
+    --black: #090909;
+    --silver: #c8c9cc;
+    --white: #ffffff;
 
-/* GENERAL PAGE DESIGN */
+    --chrome: linear-gradient(
+        135deg,
+        #ffffff,
+        #bfc1c5,
+        #f8f8f8,
+        #92949a,
+        #e4e5e7
+    );
+}
 
 * {
     box-sizing: border-box;
@@ -27,187 +35,357 @@
 body {
     margin: 0;
     min-height: 100vh;
-    font-family: Georgia, serif;
-    color: var(--text);
+    min-height: 100svh;
 
-    background:
-        linear-gradient(
-            rgba(15, 10, 30, 0.35),
-            rgba(15, 10, 30, 0.65)
-        ),
-        url("background.gif");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    padding:
+        calc(25px + env(safe-area-inset-top))
+        16px
+        calc(30px + env(safe-area-inset-bottom));
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    padding: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+
+    background: var(--black);
+    overflow-x: hidden;
 }
 
-/* MAIN MUSIC PLAYER */
+/* BACKGROUND GIF */
 
-.player-card {
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.background img {
     width: 100%;
-    max-width: 390px;
-    padding: 28px;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 
-    background: var(--card);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    filter: grayscale(45%) brightness(0.55);
+}
 
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 25px;
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background: rgba(0,0,0,0.35);
+}
+
+/* MAIN PLAYER */
+
+.player {
+    width: 100%;
+    max-width: 420px;
+
+    position: relative;
+
+    padding: 30px 21px 25px;
 
     text-align: center;
 
-    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    background: linear-gradient(
+        145deg,
+        rgba(80,80,85,0.90),
+        rgba(10,10,12,0.96),
+        rgba(45,45,49,0.95)
+    );
+
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 50px rgba(0,0,0,0.6),
+        inset 0 1px 2px rgba(255,255,255,0.4);
+}
+
+/* VINTAGE STICKERS */
+
+.sticker {
+    position: absolute;
+
+    padding: 7px 11px;
+
+    color: #111;
+    background: var(--chrome);
+
+    border: 1px solid white;
+
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    box-shadow: 3px 4px 0 rgba(0,0,0,0.45);
+}
+
+.sticker-one {
+    top: -13px;
+    left: 15px;
+    transform: rotate(-7deg);
+}
+
+.sticker-two {
+    top: 190px;
+    right: -7px;
+    transform: rotate(8deg);
+}
+
+.sticker-three {
+    bottom: 80px;
+    left: -7px;
+    transform: rotate(-8deg);
+}
+
+.doodle {
+    position: absolute;
+    pointer-events: none;
+    color: white;
+    text-shadow: 0 0 8px white;
+}
+
+.star-one {
+    top: 75px;
+    left: 12px;
+    font-size: 25px;
+}
+
+.star-two {
+    right: 15px;
+    top: 240px;
+    font-size: 22px;
+}
+
+.heart-doodle {
+    bottom: 150px;
+    right: 15px;
+    font-size: 25px;
 }
 
 /* HEADER */
 
-.small-title {
+.header {
+    margin-bottom: 25px;
+}
+
+.header-title {
+    font-family: "Courier New", monospace;
     font-size: 12px;
-    letter-spacing: 4px;
-    color: var(--accent);
-    margin-bottom: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.header-subtitle {
+    margin-top: 9px;
+
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: var(--silver);
 }
 
 /* ALBUM ART */
 
+.album-container {
+    width: min(64vw, 230px);
+    aspect-ratio: 1 / 1;
+
+    position: relative;
+
+    margin: 0 auto 23px;
+}
+
 .album-art {
-    width: 220px;
-    height: 220px;
-    max-width: 100%;
+    width: 100%;
+    height: 100%;
 
-    margin: 0 auto 22px;
+    object-fit: cover;
 
-    background: url("cover.jpg") center/cover;
+    border: 3px solid #d7d7d7;
+    border-radius: 7px;
 
-    border-radius: 15px;
+    box-shadow:
+        0 7px 25px rgba(0,0,0,0.65),
+        0 0 0 5px rgba(255,255,255,0.08);
+}
 
-    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+.album-label {
+    position: absolute;
+    bottom: 9px;
+    left: 9px;
+
+    padding: 5px 8px;
+
+    background: rgba(0,0,0,0.75);
+
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
 }
 
 /* SONG INFORMATION */
 
-h1 {
-    font-size: 27px;
-    margin-bottom: 8px;
+.song-title {
+    margin: 0;
+
+    font-size: clamp(21px, 6vw, 27px);
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
 .artist {
-    color: #e2cbd9;
-    font-size: 15px;
-    margin-bottom: 22px;
+    margin: 8px 0 22px;
+
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    color: var(--silver);
 }
 
 /* NATIVE AUDIO PLAYER */
 
-audio {
+.audio-container {
     width: 100%;
-    margin-bottom: 18px;
+
+    padding: 13px 9px;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 9px;
 }
 
-/* CUSTOM BUTTONS */
+audio {
+    display: block;
 
-.controls {
+    width: 100%;
+    max-width: 100%;
+
+    height: 45px;
+}
+
+/* EXTRA BUTTONS */
+
+.extra-controls {
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 18px;
-    margin: 15px 0 22px;
+    gap: 12px;
+
+    margin: 22px 0 15px;
 }
 
-button {
-    cursor: pointer;
-    border: none;
-    color: white;
-    background: rgba(255,255,255,0.13);
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    font-size: 19px;
+.extra-button {
+    min-height: 44px;
 
-    transition: 0.2s;
-}
-
-button:hover {
-    transform: scale(1.12);
-    background: rgba(255,255,255,0.3);
-}
-
-.play-button {
-    background: var(--accent);
-    color: #42283a;
-    width: 65px;
-    height: 65px;
-    font-size: 25px;
-}
-
-.secondary-controls {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.secondary-controls button {
-    width: auto;
-    height: auto;
-    border-radius: 20px;
     padding: 10px 15px;
-    font-size: 13px;
+
+    color: white;
+    background: rgba(255,255,255,0.09);
+
+    border: 1px solid #888;
+    border-radius: 7px;
+
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+
+    cursor: pointer;
+    touch-action: manipulation;
 }
 
-/* FAVORITE BUTTON */
-
-#heartButton {
-    margin-top: 5px;
+.extra-button[aria-pressed="true"] {
+    color: #111;
+    background: var(--chrome);
 }
 
-#heartButton.active {
-    color: #ff8bb8;
-}
-
-/* EXTERNAL WEBSITE */
+/* WEBSITE LINK */
 
 .external-link {
-    display: inline-block;
-    margin-top: 15px;
-    padding: 12px 22px;
+    display: block;
 
-    background: var(--accent);
-    color: #42283a;
+    width: 100%;
+
+    margin-top: 20px;
+    padding: 14px;
+
+    color: #111;
+    background: var(--chrome);
+
+    border: 1px solid white;
+    border-radius: 6px;
+
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
 
     text-decoration: none;
-    border-radius: 25px;
-
-    font-size: 14px;
-    transition: 0.2s;
 }
 
-.external-link:hover {
-    transform: scale(1.05);
+.external-link:active {
+    transform: scale(0.98);
 }
 
-/* FOOTER */
+/* STATUS AND FOOTER */
+
+.status {
+    min-height: 16px;
+
+    margin: 13px 0;
+
+    color: #c8c8cc;
+
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+}
 
 .footer {
-    margin-top: 25px;
-    font-size: 11px;
-    color: #e2cbd9;
-    letter-spacing: 2px;
+    margin-top: 24px;
+
+    color: #aaaab0;
+
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
 }
 
-#status {
-    font-size: 12px;
-    color: #e2cbd9;
-    min-height: 16px;
+.decoration {
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+
+    .player {
+        padding: 27px 15px 22px;
+    }
+
+    .sticker-two {
+        right: -3px;
+    }
+
+    audio {
+        height: 48px;
+    }
+
 }
 
 </style>
@@ -215,185 +393,202 @@ button:hover {
 
 <body>
 
-<main class="player-card">
+<!-- BACKGROUND -->
 
-    <div class="small-title">
-        ✦ A LITTLE SOMETHING FOR YOU ✦
+<div class="background" aria-hidden="true">
+    <img src="background.gif" alt="">
+</div>
+
+<div class="overlay" aria-hidden="true"></div>
+
+
+<!-- MUSIC PLAYER -->
+
+<main class="player">
+
+    <!-- DECORATIONS -->
+
+    <div class="sticker sticker-one">
+        ★ INTERNET ANGEL
     </div>
 
-    <div class="album-art"></div>
-
-    <h1>Song Title</h1>
-
-    <div class="artist">
-        Artist Name
+    <div class="sticker sticker-two">
+        2000s ★
     </div>
 
-    <!-- YOUR SONG -->
+    <div class="sticker sticker-three">
+        XOXO !
+    </div>
 
-    <audio id="song" controls preload="metadata">
-        <source src="song.mp3" type="audio/mpeg">
-        Your browser does not support audio.
-    </audio>
+    <span class="doodle star-one">✧</span>
+    <span class="doodle star-two">✦</span>
+    <span class="doodle heart-doodle">♡</span>
 
-    <!-- MAIN CONTROLS -->
 
-    <div class="controls">
+    <!-- HEADER -->
 
-        <button id="backButton"
-                aria-label="Rewind 10 seconds">
-            ↶
-        </button>
+    <header class="header">
 
-        <button id="playButton"
-                class="play-button"
-                aria-label="Play song">
-            ▶
-        </button>
+        <div class="header-title">
+            DIGITAL LOVE PLAYER
+        </div>
 
-        <button id="forwardButton"
-                aria-label="Forward 10 seconds">
-            ↷
-        </button>
+        <div class="header-subtitle">
+            ✧ A LITTLE SOMETHING FOR YOU ✧
+        </div>
+
+    </header>
+
+
+    <!-- ALBUM ART -->
+
+    <div class="album-container">
+
+        <img
+            src="cover.jpg"
+            alt="Song cover artwork"
+            class="album-art"
+        >
+
+        <div class="album-label">
+            NOW PLAYING ♡
+        </div>
 
     </div>
+
+
+    <!-- SONG INFORMATION -->
+
+    <h1 class="song-title" id="songTitle">
+        Song Title
+    </h1>
+
+    <div class="artist" id="artistName">
+        ARTIST NAME
+    </div>
+
+
+    <!-- NATIVE AUDIO PLAYER -->
+
+    <div class="audio-container">
+
+        <audio id="song" controls preload="metadata">
+
+            <source src="Afterthought.mp3" type="audio/mpeg">
+
+            Your browser does not support audio playback.
+
+        </audio>
+
+    </div>
+
 
     <!-- EXTRA INTERACTIVE BUTTONS -->
 
-    <div class="secondary-controls">
+    <div class="extra-controls">
 
-        <button id="repeatButton"
-                aria-pressed="false">
-            ↻ Repeat
+        <button
+            class="extra-button"
+            id="repeatButton"
+            aria-pressed="false"
+            type="button"
+        >
+            ↻ REPEAT OFF
         </button>
 
-        <button id="heartButton"
-                aria-pressed="false">
-            ♡
+        <button
+            class="extra-button"
+            id="heartButton"
+            aria-pressed="false"
+            type="button"
+        >
+            ♡ FAVORITE
         </button>
 
     </div>
 
-    <p id="status" role="status">
-        Press play to listen ♡
+
+    <!-- STATUS -->
+
+    <p class="status" id="status" role="status">
+        PRESS PLAY TO LISTEN ♡
     </p>
 
-    <!-- LINK TO ANOTHER WEBSITE -->
 
-    <a class="external-link"
-       href="https://example.com"
-       target="_blank"
-       rel="noopener noreferrer">
+    <!-- EXTERNAL WEBSITE -->
 
-       Visit Somewhere Else ↗
-
+    <a
+        class="external-link"
+        href="https://example.com"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        VISIT SOMEWHERE ELSE ↗
     </a>
 
-    <div class="footer">
-        MADE WITH LOVE ✦
-    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        MADE WITH LOVE
+
+        <div class="decoration">
+            ★ ♡ ✧
+        </div>
+
+    </footer>
 
 </main>
 
+
 <script>
 
-const audio = document.getElementById("song");
+/* GET AUDIO ELEMENT */
 
-const playButton =
-    document.getElementById("playButton");
+const audio = document.getElementById("song");
 
 const statusText =
     document.getElementById("status");
 
-const heartButton =
-    document.getElementById("heartButton");
-
 const repeatButton =
     document.getElementById("repeatButton");
 
-// PLAY / PAUSE
+const heartButton =
+    document.getElementById("heartButton");
 
-playButton.addEventListener("click", async () => {
 
-    if (audio.paused) {
-
-        try {
-            await audio.play();
-        } catch (error) {
-            statusText.textContent =
-                "Please use the audio player to start.";
-        }
-
-    } else {
-
-        audio.pause();
-
-    }
-
-});
-
-// UPDATE PLAY BUTTON
-
-function updatePlayback() {
-
-    playButton.textContent =
-        audio.paused ? "▶" : "Ⅱ";
-
-    playButton.setAttribute(
-        "aria-label",
-        audio.paused ? "Play song" : "Pause song"
-    );
-
-    if ("mediaSession" in navigator) {
-        navigator.mediaSession.playbackState =
-            audio.paused ? "paused" : "playing";
-    }
-
-}
+/* PLAYBACK STATUS */
 
 audio.addEventListener("play", () => {
-    updatePlayback();
-    statusText.textContent = "Now playing ♡";
+
+    statusText.textContent = "NOW PLAYING ♡";
+
 });
 
-audio.addEventListener("pause", updatePlayback);
+audio.addEventListener("pause", () => {
 
-audio.addEventListener("ended", updatePlayback);
+    if (!audio.ended) {
+        statusText.textContent = "PAUSED ♡";
+    }
 
-// REWIND 10 SECONDS
+});
 
-document.getElementById("backButton")
-    .addEventListener("click", () => {
+audio.addEventListener("ended", () => {
 
-        audio.currentTime = Math.max(
-            0,
-            audio.currentTime - 10
-        );
+    statusText.textContent = "THANK YOU FOR LISTENING ♡";
 
-    });
+});
 
-// FORWARD 10 SECONDS
 
-document.getElementById("forwardButton")
-    .addEventListener("click", () => {
-
-        if (Number.isFinite(audio.duration)) {
-            audio.currentTime = Math.min(
-                audio.duration,
-                audio.currentTime + 10
-            );
-        }
-
-    });
-
-// REPEAT SONG
+/* REPEAT BUTTON */
 
 repeatButton.addEventListener("click", () => {
 
     audio.loop = !audio.loop;
 
     repeatButton.textContent =
-        audio.loop ? "↻ Repeat ON" : "↻ Repeat";
+        audio.loop ? "↻ REPEAT ON" : "↻ REPEAT OFF";
 
     repeatButton.setAttribute(
         "aria-pressed",
@@ -402,24 +597,26 @@ repeatButton.addEventListener("click", () => {
 
 });
 
-// FAVORITE BUTTON
+
+/* FAVORITE BUTTON */
 
 heartButton.addEventListener("click", () => {
 
     const active =
-        heartButton.classList.toggle("active");
-
-    heartButton.textContent =
-        active ? "♥" : "♡";
+        heartButton.getAttribute("aria-pressed") !== "true";
 
     heartButton.setAttribute(
         "aria-pressed",
         String(active)
     );
 
+    heartButton.textContent =
+        active ? "♥ FAVORITED" : "♡ FAVORITE";
+
 });
 
-// LOCK SCREEN / MEDIA SESSION SUPPORT
+
+/* LOCK SCREEN MEDIA INFORMATION */
 
 if (
     "mediaSession" in navigator &&
@@ -429,23 +626,33 @@ if (
     navigator.mediaSession.metadata =
         new MediaMetadata({
 
-            title: "Song Title",
+            title:
+                document.getElementById("songTitle")
+                .textContent.trim(),
 
-            artist: "Artist Name",
+            artist:
+                document.getElementById("artistName")
+                .textContent.trim(),
 
-            album: "A Little Something For You",
+            album: "Digital Love Player",
 
             artwork: [
                 {
-                    src: "https://YOURUSERNAME.github.io/song-nfc/cover.jpg",
+                    src: new URL(
+                        "cover.jpg",
+                        document.baseURI
+                    ).href,
+
                     sizes: "512x512",
+
                     type: "image/jpeg"
                 }
             ]
 
         });
 
-    // Lock screen play and pause
+
+    /* LOCK SCREEN PLAY */
 
     try {
 
@@ -454,10 +661,24 @@ if (
             () => audio.play().catch(() => {})
         );
 
+    } catch (error) {}
+
+
+    /* LOCK SCREEN PAUSE */
+
+    try {
+
         navigator.mediaSession.setActionHandler(
             "pause",
             () => audio.pause()
         );
+
+    } catch (error) {}
+
+
+    /* LOCK SCREEN REWIND */
+
+    try {
 
         navigator.mediaSession.setActionHandler(
             "seekbackward",
@@ -469,21 +690,28 @@ if (
             }
         );
 
+    } catch (error) {}
+
+
+    /* LOCK SCREEN FORWARD */
+
+    try {
+
         navigator.mediaSession.setActionHandler(
             "seekforward",
             () => {
+
                 if (Number.isFinite(audio.duration)) {
                     audio.currentTime = Math.min(
                         audio.duration,
                         audio.currentTime + 10
                     );
                 }
+
             }
         );
 
-    } catch (error) {
-        console.log("Some media controls are unavailable.");
-    }
+    } catch (error) {}
 
 }
 
