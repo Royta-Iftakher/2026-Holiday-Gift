@@ -322,6 +322,13 @@ audio {
     color: #111;
     background: var(--chrome);
 }
+.extra-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+}
 
 /* WEBSITE LINK */
 
@@ -787,9 +794,6 @@ const statusText =
 const repeatButton =
     document.getElementById("repeatButton");
 
-const heartButton =
-    document.getElementById("heartButton");
-
 
 /* PLAYBACK STATUS */
 
@@ -827,24 +831,6 @@ repeatButton.addEventListener("click", () => {
         "aria-pressed",
         String(audio.loop)
     );
-
-});
-
-
-/* FAVORITE BUTTON */
-
-heartButton.addEventListener("click", () => {
-
-    const active =
-        heartButton.getAttribute("aria-pressed") !== "true";
-
-    heartButton.setAttribute(
-        "aria-pressed",
-        String(active)
-    );
-
-    heartButton.textContent =
-        active ? "♥ FAVORITED" : "♡ FAVORITE";
 
 });
 
