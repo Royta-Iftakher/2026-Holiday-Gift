@@ -404,6 +404,222 @@ a:focus-visible {
     }
 
 }
+/* =====================================
+   MOBILE FULL-SCREEN PLAYER
+   Keeps everything visible without scrolling
+===================================== */
+
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    min-height: 0;
+
+    margin: 0;
+
+    padding:
+        max(8px, env(safe-area-inset-top))
+        12px
+        max(8px, env(safe-area-inset-bottom));
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+/* MAIN PLAYER CARD */
+
+.player {
+    width: 100%;
+    max-width: 420px;
+    max-height: 100%;
+
+    padding: clamp(12px, 2.5svh, 22px)
+             clamp(14px, 4vw, 21px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    flex-shrink: 1;
+}
+
+/* HEADER */
+
+.header {
+    margin-bottom: clamp(8px, 1.5svh, 14px);
+}
+
+/* ALBUM ARTWORK */
+
+.album-container {
+    width: min(52vw, 22svh, 190px);
+    aspect-ratio: 1 / 1;
+
+    flex-shrink: 1;
+
+    margin: 0 auto clamp(8px, 1.5svh, 14px);
+}
+
+.album-art {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* SONG INFORMATION */
+
+.song-title {
+    font-size: clamp(18px, 5.5vw, 24px);
+    margin: 0;
+}
+
+.artist {
+    margin: 5px 0 10px;
+    font-size: 11px;
+}
+
+/* NATIVE AUDIO PLAYER */
+
+.audio-container {
+    width: 100%;
+    padding: 6px 7px;
+
+    flex-shrink: 0;
+}
+
+audio {
+    display: block;
+    width: 100%;
+    height: 42px;
+}
+
+/* EXTRA BUTTONS */
+
+.extra-controls {
+    margin: 10px 0 7px;
+    gap: 8px;
+}
+
+.extra-button {
+    min-height: 36px;
+    padding: 7px 11px;
+    font-size: 10px;
+}
+
+/* STATUS */
+
+.status {
+    min-height: 12px;
+    margin: 5px 0;
+    font-size: 9px;
+}
+
+/* EXTERNAL WEBSITE BUTTON */
+
+.external-link {
+    margin-top: 8px;
+    padding: 10px;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 10px;
+}
+
+.decoration {
+    margin-top: 3px;
+}
+
+/* =====================================
+   SHORTER PHONE SCREENS
+===================================== */
+
+@media (max-height: 700px) {
+
+    .album-container {
+        width: min(48vw, 18svh, 150px);
+        margin-bottom: 8px;
+    }
+
+    .player {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .header {
+        margin-bottom: 8px;
+    }
+
+    .footer {
+        margin-top: 6px;
+    }
+
+}
+
+/* =====================================
+   LANDSCAPE / VERY SHORT SCREENS
+===================================== */
+
+@media (max-height: 540px) {
+
+    .player {
+        padding: 8px 14px;
+    }
+
+    .header {
+        margin-bottom: 5px;
+    }
+
+    .header-subtitle {
+        display: none;
+    }
+
+    .album-container {
+        width: min(24vw, 17svh, 105px);
+        margin-bottom: 5px;
+    }
+
+    .artist {
+        margin: 3px 0 6px;
+    }
+
+    .extra-controls {
+        margin: 5px 0 3px;
+    }
+
+    .footer,
+    .sticker-two,
+    .sticker-three {
+        display: none;
+    }
+
+    .external-link {
+        margin-top: 5px;
+        padding: 8px;
+    }
+
+    .audio-container {
+        padding: 3px 5px;
+    }
+
+    audio {
+        height: 38px;
+    }
+
+}
 
 </style>
 </head>
